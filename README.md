@@ -6,6 +6,8 @@ Anything that might be misheard (a dose, a BP reading, a name) is flagged for a 
 
 It works on a weak connection: recordings are saved on the phone first and upload when the network is back.
 
+**Live link: https://asha-saathi-7283.onrender.com** (open it on a phone and hold the mic button to speak a note)
+
 ## Run it (one command)
 
 ```bash
