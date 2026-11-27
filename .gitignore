@@ -1,0 +1,62 @@
+# Claude Code / AI agent files (kept local, not pushed)
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+.claude/
+**/.claude/
+.claudeignore
+.mcp.json
+REBUILD_PROMPT*.md
+
+# Team-only notes
+round2-checklist.md
+
+# Secrets (only .env.example is committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend build output
+node_modules/
+dist/
+dev-dist/
+# Built frontend copied in by Docker
+backend/static/
+*.tsbuildinfo
+
+# App data (SQLite DB is created at runtime)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Voice recordings used for local STT testing
+backend/samples/*
+!backend/samples/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

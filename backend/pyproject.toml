@@ -1,0 +1,22 @@
+[project]
+name = "voice-backend"
+version = "0.1.0"
+description = "Voice backend for ASHA workers: speech-to-text and visit notes"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.162.5",
+    "groq>=1.7.0",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.33",
+    "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

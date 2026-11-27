@@ -1,0 +1,19 @@
+# Start everything:  docker compose up --build   then open http://localhost:8000
+# Works with no API keys (demo mode). For full voice + AI: cp backend/.env.example backend/.env and add keys.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # Fixed inside the container, whatever backend/.env says for local dev.
+      DB_PATH: /app/data/app.db
+    volumes:
+      - app-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

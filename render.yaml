@@ -1,0 +1,34 @@
+# Render Blueprint for the backend. In Render: New > Blueprint > pick this repo.
+# Keys marked sync: false are asked for in the Render dashboard (never commit them).
+#
+# Free plan notes:
+# - The service sleeps after ~15 min idle; the first request then takes ~50 s.
+#   Open <backend-url>/health a minute before demoing.
+# - The disk is wiped on every deploy/restart, so the SQLite history resets. Fine for a demo.
+services:
+  - type: web
+    name: voice-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: STT_PROVIDER
+        value: sarvam
+      - key: STT_FALLBACK
+        value: groq
+      - key: SARVAM_MODE
+        value: translit
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      # Your Vercel URL, e.g. https://my-app.vercel.app (comma-separate several)
+      - key: ALLOWED_ORIGINS
+        sync: false

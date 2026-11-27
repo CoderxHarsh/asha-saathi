@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0f766e; /* keep in sync with THEME_COLOR in config.js */
+  --color-brand-dark: #115e59;
+  --color-brand-soft: #ccfbf1;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}

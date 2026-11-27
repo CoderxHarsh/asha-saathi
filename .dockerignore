@@ -1,0 +1,18 @@
+# Keep the build context small and free of secrets.
+.git
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+**/dev-dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+backend/data
+backend/samples
+backend/static
+**/CLAUDE.md
+**/.claude
+REBUILD_PROMPT*.md
+round2-checklist.md
