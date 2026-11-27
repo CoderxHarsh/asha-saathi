@@ -53,6 +53,13 @@ Dockerfile  builds the frontend and serves it from the backend on one port (8000
 render.yaml Render Blueprint: deploys the same Docker image as a live link
 ```
 
+## Planned for the full build
+
+- **Long notes on Sarvam.** Sarvam's speech-to-text takes clips of up to 30 seconds. Today a longer recording goes to
+  the Whisper fallback, which is less accurate on Hindi/Hinglish. The plan: record the whole note in one go, split it
+  into clips of up to 30 seconds (ideally at pauses, so no word is cut in half), send each clip to Sarvam, and join
+  the transcripts. The worker never has to stop and hold the button again.
+
 ## Run without Docker (development)
 
 ```bash
