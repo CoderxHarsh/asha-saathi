@@ -48,7 +48,7 @@ With only `GROQ_API_KEY`, everything works (Whisper handles speech-to-text).
 backend/    FastAPI: speech-to-text (Sarvam, Groq Whisper fallback), LLM (Groq), SQLite, demo parser
 frontend/   React + Vite + Tailwind PWA: hold-to-talk mic, typed notes, offline queue, history
 Dockerfile  builds the frontend and serves it from the backend on one port (8000)
-render.yaml Render Blueprint for deploying the backend
+render.yaml Render Blueprint: deploys the same Docker image as a live link
 ```
 
 ## Run without Docker (development)
@@ -85,10 +85,12 @@ The result screen renders whatever JSON `process()` returns, so changing the fie
 cd backend && uv run pytest -q     # no API keys or network needed
 ```
 
-## Deploy (optional live link)
+## Deploy (live link)
 
-**Backend → Render:** New → Blueprint → pick the repo (uses `render.yaml`). Add `SARVAM_API_KEY`, `GROQ_API_KEY` and `ALLOWED_ORIGINS` (your Vercel URL).
+The same Docker image runs on Render as one service (app + API on one URL, HTTPS, so the mic works).
 
-**Frontend → Vercel:** New Project → Root Directory `frontend` → env var `VITE_API_URL` = your Render URL → Deploy.
+1. In Render: **New → Blueprint** → pick this repo. It reads `render.yaml` and builds the `Dockerfile`.
+2. It starts in demo mode. For real voice + AI, add `GROQ_API_KEY` and/or `SARVAM_API_KEY` in the service's **Environment** tab.
 
-Render's free plan sleeps when idle: open `<render-url>/health` a minute before a demo.
+Render's free plan sleeps after ~15 min idle (the next visit takes ~50 s). Ping `<url>/health` every 10 minutes
+(e.g. with cron-job.org) to keep it awake. The disk resets on each deploy; the example history comes back on start.

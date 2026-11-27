@@ -1,34 +1,21 @@
-# Render Blueprint for the backend. In Render: New > Blueprint > pick this repo.
-# Keys marked sync: false are asked for in the Render dashboard (never commit them).
+# Render Blueprint: the whole app (frontend + API) as one Docker service, same image as docker-compose.yml.
+# In Render: New > Blueprint > pick this repo.
+#
+# Runs in demo mode (no API keys). For real voice + AI, add GROQ_API_KEY and/or SARVAM_API_KEY
+# later under the service's Environment tab; they are never stored in this file.
 #
 # Free plan notes:
-# - The service sleeps after ~15 min idle; the first request then takes ~50 s.
-#   Open <backend-url>/health a minute before demoing.
-# - The disk is wiped on every deploy/restart, so the SQLite history resets. Fine for a demo.
+# - The service sleeps after ~15 min idle; the next request takes ~50 s.
+#   Ping <url>/health every 10 min (e.g. cron-job.org) to keep it awake.
+# - The disk is wiped on every deploy/restart; the demo history is re-seeded on start.
 services:
   - type: web
-    name: voice-backend
-    runtime: python
+    name: asha-saathi
+    runtime: docker
     plan: free
-    rootDir: backend
-    buildCommand: pip install uv && uv sync --frozen --no-dev
-    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.13.9
-      - key: STT_PROVIDER
-        value: sarvam
-      - key: STT_FALLBACK
-        value: groq
-      - key: SARVAM_MODE
-        value: translit
-      - key: LLM_PROVIDER
-        value: groq
-      - key: GROQ_API_KEY
-        sync: false
-      - key: SARVAM_API_KEY
-        sync: false
-      # Your Vercel URL, e.g. https://my-app.vercel.app (comma-separate several)
-      - key: ALLOWED_ORIGINS
-        sync: false
+      - key: SEED_DEMO_DATA
+        value: "true"
