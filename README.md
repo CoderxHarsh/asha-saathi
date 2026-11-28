@@ -11,10 +11,12 @@ It works on a weak connection: recordings are saved on the phone first and uploa
 ## Run it (one command)
 
 ```bash
-docker compose up --build
+docker compose up
 ```
 
-Open **http://localhost:8000**.
+Open **http://localhost:8000**. The first run builds the image (a few minutes); later runs start in seconds.
+
+Pulled new code on a machine that already ran the app? Use `docker compose up --build` once, so the image is rebuilt.
 
 No API keys are needed to start. Without keys the app runs in **demo mode**:
 
@@ -28,7 +30,7 @@ For full voice + AI, add keys and restart:
 
 ```bash
 cp backend/.env.example backend/.env    # then paste SARVAM_API_KEY and/or GROQ_API_KEY
-docker compose up --build
+docker compose up                       # picks up the keys, no rebuild needed
 ```
 
 | Key | Used for | Get one |
