@@ -21,6 +21,17 @@ load_dotenv()  # before reading ALLOWED_ORIGINS below
 # uvicorn's logger already prints to the console, so timings show up next to the request logs.
 log = logging.getLogger("uvicorn.error")
 
+
+def _show_browser_url(record: logging.LogRecord) -> bool:
+    # Docker needs --host 0.0.0.0, but a browser cannot open that address, so the
+    # "Uvicorn running on ..." startup line shows 127.0.0.1 instead.
+    if str(record.msg).startswith("Uvicorn running on") and isinstance(record.args, tuple):
+        record.args = tuple("127.0.0.1" if a == "0.0.0.0" else a for a in record.args)
+    return True
+
+
+log.addFilter(_show_browser_url)
+
 # The built frontend (Docker copies it here). When present, the API serves the app too, on one port.
 STATIC_DIR = Path(os.getenv("STATIC_DIR", Path(__file__).resolve().parent.parent / "static"))
 
